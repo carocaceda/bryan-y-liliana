@@ -24,7 +24,6 @@ body {
   background: var(--vino);
 }
 
-/* CADA PANTALLA OCUPA TODA LA VENTANA */
 .pantalla {
   display: none;
   position: fixed;
@@ -32,14 +31,12 @@ body {
   width: 100%;
   height: 100vh;
   height: 100dvh;
-  overflow: hidden;
+  overflow-y: auto;
   padding: 20px;
   animation: aparecer .35s ease;
 }
 
-.pantalla.activa {
-  display: flex;
-}
+.pantalla.activa { display: flex; }
 
 @keyframes aparecer {
   from { opacity: 0; }
@@ -74,6 +71,7 @@ h1, h2, h3 {
   letter-spacing: 2px;
   cursor: pointer;
   border-radius: 2px;
+  margin: 8px 3px;
 }
 
 .volver {
@@ -83,7 +81,7 @@ h1, h2, h3 {
   margin-top: 20px;
 }
 
-/* PORTADA */
+/* PORTADA ORIGINAL */
 #inicio {
   background: var(--vino);
   color: var(--crema);
@@ -139,6 +137,7 @@ h1, h2, h3 {
 .contenedor {
   width: 100%;
   max-width: 850px;
+  margin: auto;
 }
 
 #menu h1 {
@@ -198,7 +197,7 @@ h1, h2, h3 {
 /* PANTALLAS INDIVIDUALES */
 .seccion {
   background: var(--crema);
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
   text-align: center;
 }
@@ -206,6 +205,8 @@ h1, h2, h3 {
 .contenido {
   width: 100%;
   max-width: 600px;
+  margin: auto;
+  padding: 12px 0 25px;
 }
 
 .contenido h1 {
@@ -224,12 +225,62 @@ h1, h2, h3 {
   margin-top: 25px;
 }
 
+.campo {
+  width: 100%;
+  padding: 12px;
+  margin: 7px 0;
+  border: 1px solid #e1d4c7;
+  background: #fffdf9;
+  font-family: Montserrat, sans-serif;
+  font-size: 12px;
+  color: var(--texto);
+}
+
+textarea.campo {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.registro {
+  background: #fbf8f3;
+  border: 1px solid #e1d4c7;
+  padding: 15px;
+  margin: 12px 0;
+  text-align: left;
+  color: var(--texto);
+  font-size: 12px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.registro h3 {
+  color: var(--vino);
+  margin: 0 0 5px;
+  font-size: 19px;
+}
+
+.registro small {
+  color: #907b78;
+}
+
+.registro img {
+  width: 100%;
+  max-height: 230px;
+  object-fit: cover;
+  margin-top: 10px;
+}
+
+.vacio {
+  color: #907b78;
+  font-size: 11px;
+  padding: 15px;
+}
+
 .pie {
-  position: absolute;
-  bottom: 15px;
   font-size: 9px;
   letter-spacing: 2px;
   color: #b19a8b;
+  margin-top: 25px;
 }
 
 @media(max-width: 500px) {
@@ -238,42 +289,25 @@ h1, h2, h3 {
     gap: 9px;
   }
 
-  .tarjeta {
-    min-height: 105px;
-  }
+  .tarjeta { min-height: 105px; }
 
-  .tarjeta h3 {
-    font-size: 14px;
-  }
+  .tarjeta h3 { font-size: 14px; }
 
-  #menu {
-    padding: 15px;
-  }
+  #menu { padding: 15px; }
 
-  .subtitulo {
-    margin-bottom: 15px;
-  }
+  .subtitulo { margin-bottom: 15px; }
 }
 
 @media(max-height: 650px) {
-  .foto {
-    height: 34vh;
-  }
-
-  .tarjeta {
-    min-height: 90px;
-  }
-
-  .tarjeta h3 {
-    margin: 4px 0;
-  }
+  .foto { height: 34vh; }
+  .tarjeta { min-height: 90px; }
 }
 </style>
 </head>
 
 <body>
 
-<!-- PANTALLA 1: PORTADA -->
+<!-- PANTALLA 1: PORTADA ORIGINAL -->
 <section id="inicio" class="pantalla activa">
 
   <span class="etiqueta">UNA HISTORIA DE DOS</span>
@@ -297,7 +331,7 @@ h1, h2, h3 {
 
 </section>
 
-<!-- PANTALLA 2: MENÚ -->
+<!-- PANTALLA 2: MENÚ ACTUALIZADO -->
 <section id="menu" class="pantalla">
 
   <div class="contenedor">
@@ -320,7 +354,7 @@ h1, h2, h3 {
 
       <div class="tarjeta" onclick="irA('recuerdos')">
         <div class="simbolo">✧</div>
-        <h3>Recuerdos</h3>
+        <h3>Nuestros recuerdos</h3>
         <p>Nuestras fotografías</p>
       </div>
 
@@ -330,10 +364,28 @@ h1, h2, h3 {
         <p>Día a día</p>
       </div>
 
-      <div class="tarjeta" onclick="irA('cartas')">
-        <div class="simbolo">✉</div>
-        <h3>Nuestras cartas</h3>
-        <p>Palabras especiales</p>
+      <div class="tarjeta" onclick="irA('chat')">
+        <div class="simbolo">♡</div>
+        <h3>Nuestro chat</h3>
+        <p>Mensajes entre nosotros</p>
+      </div>
+
+      <div class="tarjeta" onclick="irA('fechas')">
+        <div class="simbolo">✧</div>
+        <h3>Fechas especiales</h3>
+        <p>Días importantes</p>
+      </div>
+
+      <div class="tarjeta" onclick="irA('mascotas')">
+        <div class="simbolo">♧</div>
+        <h3>Nuestras mascotas</h3>
+        <p>Nuestros compañeros</p>
+      </div>
+
+      <div class="tarjeta" onclick="irA('viajes')">
+        <div class="simbolo">⌖</div>
+        <h3>Nuestros viajes y paseos</h3>
+        <p>Lugares que visitamos</p>
       </div>
 
       <div class="tarjeta" onclick="irA('musica')">
@@ -360,13 +412,23 @@ h1, h2, h3 {
 <!-- PANTALLA 3: HISTORIA -->
 <section id="historia" class="pantalla seccion">
   <div class="contenido">
+
     <span class="etiqueta">CAPÍTULO UNO</span>
     <h1>Nuestra historia</h1>
     <div class="linea"></div>
+
     <div class="caja">
       Dos personas, dos caminos y una historia que seguimos escribiendo.
-      Aquí guardaremos cómo comenzó todo.
+
+      <h2>Desde aquel día...</h2>
+
+      <div id="contador" style="font-size:20px;color:#321b25">
+        Calculando...
+      </div>
+
+      <small>4 de agosto de 2025</small>
     </div>
+
     <button class="boton volver" onclick="irA('menu')">VOLVER AL MENÚ</button>
   </div>
 </section>
@@ -374,12 +436,17 @@ h1, h2, h3 {
 <!-- PANTALLA 4: RECUERDOS -->
 <section id="recuerdos" class="pantalla seccion">
   <div class="contenido">
+
     <span class="etiqueta">NUESTROS MOMENTOS</span>
     <h1>Recuerdos</h1>
     <div class="linea"></div>
+
     <div class="caja">
       Nuestro álbum de fotografías, fechas especiales y momentos que queremos conservar.
+
+      <p>Más adelante podremos incorporar un álbum de fotos compartido.</p>
     </div>
+
     <button class="boton volver" onclick="irA('menu')">VOLVER AL MENÚ</button>
   </div>
 </section>
@@ -387,63 +454,454 @@ h1, h2, h3 {
 <!-- PANTALLA 5: DIARIO -->
 <section id="diario" class="pantalla seccion">
   <div class="contenido">
+
     <span class="etiqueta">DÍA A DÍA</span>
     <h1>Nuestro diario</h1>
     <div class="linea"></div>
+
     <div class="caja">
-      Un calendario para elegir un día y escribir qué hicimos, cómo nos sentimos y qué vivimos juntos.
+      Un espacio para recordar cada día que compartimos.
+      
+      <input class="campo" type="date" id="diarioFecha">
+
+      <input class="campo" id="diarioTitulo"
+      placeholder="¿Qué hicimos hoy?">
+
+      <textarea class="campo" id="diarioTexto"
+      placeholder="Escribe lo que quieras recordar..."></textarea>
+
+      <button class="boton" onclick="guardar('diario')">
+        GUARDAR RECUERDO
+      </button>
+
+      <div id="listaDiario"></div>
     </div>
+
     <button class="boton volver" onclick="irA('menu')">VOLVER AL MENÚ</button>
   </div>
 </section>
 
-<!-- PANTALLA 6: CARTAS -->
-<section id="cartas" class="pantalla seccion">
+<!-- PANTALLA 6: CHAT -->
+<section id="chat" class="pantalla seccion">
   <div class="contenido">
-    <span class="etiqueta">PALABRAS DEL CORAZÓN</span>
-    <h1>Nuestras cartas</h1>
+
+    <span class="etiqueta">UN LUGAR PARA NOSOTROS</span>
+    <h1>Nuestro chat</h1>
     <div class="linea"></div>
+
     <div class="caja">
-      Un lugar para escribirnos, sorprendernos y guardar palabras que nunca queremos olvidar.
+      Un espacio para dejarnos mensajes especiales.
+
+      <select class="campo" id="chatAutor">
+        <option value="Liliana">Liliana</option>
+        <option value="Bryan">Bryan</option>
+      </select>
+
+      <textarea class="campo" id="chatTexto"
+      placeholder="Escribe un mensaje..."></textarea>
+
+      <button class="boton" onclick="guardar('chat')">
+        ENVIAR MENSAJE
+      </button>
+
+      <div id="listaChat"></div>
     </div>
+
     <button class="boton volver" onclick="irA('menu')">VOLVER AL MENÚ</button>
   </div>
 </section>
 
-<!-- PANTALLA 7: MÚSICA -->
+<!-- PANTALLA 7: FECHAS ESPECIALES -->
+<section id="fechas" class="pantalla seccion">
+  <div class="contenido">
+
+    <span class="etiqueta">DÍAS QUE NO OLVIDAMOS</span>
+    <h1>Fechas especiales</h1>
+    <div class="linea"></div>
+
+    <div class="caja">
+      Un calendario de los días que significan algo para nosotros.
+
+      <input class="campo" type="date" id="fechaDia">
+
+      <input class="campo" id="fechaTitulo"
+      placeholder="Nombre de la fecha especial">
+
+      <textarea class="campo" id="fechaNota"
+      placeholder="¿Por qué es importante?"></textarea>
+
+      <button class="boton" onclick="guardar('fechas')">
+        GUARDAR FECHA
+      </button>
+
+      <div id="listaFechas"></div>
+    </div>
+
+    <button class="boton volver" onclick="irA('menu')">VOLVER AL MENÚ</button>
+  </div>
+</section>
+
+<!-- PANTALLA 8: MASCOTAS -->
+<section id="mascotas" class="pantalla seccion">
+  <div class="contenido">
+
+    <span class="etiqueta">NUESTROS COMPAÑEROS</span>
+    <h1>Nuestras mascotas</h1>
+    <div class="linea"></div>
+
+    <div class="caja">
+      Un lugar para guardar sus nombres, fotografías e historias.
+
+      <input class="campo" id="mascotaNombre"
+      placeholder="Nombre de nuestra mascota">
+
+      <input class="campo" id="mascotaTipo"
+      placeholder="¿Qué animal es?">
+
+      <input class="campo" type="text" id="mascotaFoto"
+      placeholder="Enlace de una fotografía (opcional)">
+
+      <textarea class="campo" id="mascotaNota"
+      placeholder="Cuéntanos sobre ella..."></textarea>
+
+      <button class="boton" onclick="guardar('mascotas')">
+        GUARDAR MASCOTA
+      </button>
+
+      <div id="listaMascotas"></div>
+    </div>
+
+    <button class="boton volver" onclick="irA('menu')">VOLVER AL MENÚ</button>
+  </div>
+</section>
+
+<!-- PANTALLA 9: VIAJES Y PASEOS -->
+<section id="viajes" class="pantalla seccion">
+  <div class="contenido">
+
+    <span class="etiqueta">LUGARES QUE CONOCIMOS</span>
+    <h1>Nuestros viajes y paseos</h1>
+    <div class="linea"></div>
+
+    <div class="caja">
+      Cada lugar que visitamos merece un espacio en nuestra historia.
+
+      <input class="campo" id="viajeLugar"
+      placeholder="¿A dónde fuimos?">
+
+      <input class="campo" type="date" id="viajeFecha">
+
+      <input class="campo" id="viajeFoto"
+      placeholder="Enlace de fotografía (opcional)">
+
+      <textarea class="campo" id="viajeNota"
+      placeholder="¿Qué hicimos? ¿Cómo la pasamos?"></textarea>
+
+      <button class="boton" onclick="guardar('viajes')">
+        GUARDAR VISITA
+      </button>
+
+      <div id="listaViajes"></div>
+    </div>
+
+    <button class="boton volver" onclick="irA('menu')">VOLVER AL MENÚ</button>
+  </div>
+</section>
+
+<!-- PANTALLA 10: MÚSICA -->
 <section id="musica" class="pantalla seccion">
   <div class="contenido">
+
     <span class="etiqueta">NUESTRA BANDA SONORA</span>
     <h1>Nuestra música</h1>
     <div class="linea"></div>
+
     <div class="caja">
       Las canciones que nos recuerdan a nosotros y a nuestros momentos.
+
+      <input class="campo" id="musicaNombre"
+      placeholder="Nombre de la canción">
+
+      <input class="campo" id="musicaArtista"
+      placeholder="Artista">
+
+      <input class="campo" id="musicaEnlace"
+      placeholder="Enlace de YouTube o Spotify">
+
+      <button class="boton" onclick="guardar('musica')">
+        GUARDAR CANCIÓN
+      </button>
+
+      <div id="listaMusica"></div>
     </div>
+
     <button class="boton volver" onclick="irA('menu')">VOLVER AL MENÚ</button>
   </div>
 </section>
 
-<!-- PANTALLA 8: FUTURO -->
+<!-- PANTALLA 11: FUTURO -->
 <section id="futuro" class="pantalla seccion">
   <div class="contenido">
+
     <span class="etiqueta">LO QUE ESTÁ POR VENIR</span>
     <h1>Nuestro futuro</h1>
     <div class="linea"></div>
+
     <div class="caja">
       Los viajes, proyectos y sueños que todavía nos esperan.
+
+      <input class="campo" id="futuroTitulo"
+      placeholder="Un sueño que queremos cumplir">
+
+      <textarea class="campo" id="futuroNota"
+      placeholder="Cuéntanos cómo imaginamos ese sueño..."></textarea>
+
+      <button class="boton" onclick="guardar('futuro')">
+        GUARDAR SUEÑO
+      </button>
+
+      <div id="listaFuturo"></div>
     </div>
+
     <button class="boton volver" onclick="irA('menu')">VOLVER AL MENÚ</button>
   </div>
 </section>
 
 <script>
+
+/* NAVEGACIÓN ENTRE PANTALLAS */
 function irA(id) {
   document.querySelectorAll('.pantalla').forEach(p => {
     p.classList.remove('activa');
   });
 
-  document.getElementById(id).classList.add('activa');
+  const destino = document.getElementById(id);
+
+  if (destino) {
+    destino.classList.add('activa');
+  }
 }
+
+/* CONTADOR DE RELACIÓN */
+function actualizarContador() {
+  const inicio = new Date(2025, 7, 4);
+  const hoy = new Date();
+
+  const diferencia = hoy - inicio;
+  const dias = Math.floor(diferencia / 86400000);
+
+  document.getElementById('contador').textContent =
+    dias >= 0 ? dias + ' días juntos ♡' : 'Nuestra historia comienza pronto';
+}
+
+/* ALMACENAMIENTO LOCAL DE PRUEBA */
+function obtener(tipo) {
+  try {
+    return JSON.parse(localStorage.getItem('pareja_' + tipo)) || [];
+  } catch(e) {
+    return [];
+  }
+}
+
+function guardarDatos(tipo, datos) {
+  localStorage.setItem('pareja_' + tipo, JSON.stringify(datos));
+}
+
+/* GUARDAR REGISTROS */
+function guardar(tipo) {
+  let titulo = '';
+  let nota = '';
+  let fecha = '';
+  let extra = '';
+  let imagen = '';
+
+  if (tipo === 'diario') {
+    fecha = document.getElementById('diarioFecha').value;
+    titulo = document.getElementById('diarioTitulo').value.trim();
+    nota = document.getElementById('diarioTexto').value.trim();
+  }
+
+  if (tipo === 'chat') {
+    titulo = document.getElementById('chatAutor').value;
+    nota = document.getElementById('chatTexto').value.trim();
+  }
+
+  if (tipo === 'fechas') {
+    fecha = document.getElementById('fechaDia').value;
+    titulo = document.getElementById('fechaTitulo').value.trim();
+    nota = document.getElementById('fechaNota').value.trim();
+  }
+
+  if (tipo === 'mascotas') {
+    titulo = document.getElementById('mascotaNombre').value.trim();
+    extra = document.getElementById('mascotaTipo').value.trim();
+    imagen = document.getElementById('mascotaFoto').value.trim();
+    nota = document.getElementById('mascotaNota').value.trim();
+  }
+
+  if (tipo === 'viajes') {
+    titulo = document.getElementById('viajeLugar').value.trim();
+    fecha = document.getElementById('viajeFecha').value;
+    imagen = document.getElementById('viajeFoto').value.trim();
+    nota = document.getElementById('viajeNota').value.trim();
+  }
+
+  if (tipo === 'musica') {
+    titulo = document.getElementById('musicaNombre').value.trim();
+    extra = document.getElementById('musicaArtista').value.trim();
+    nota = document.getElementById('musicaEnlace').value.trim();
+  }
+
+  if (tipo === 'futuro') {
+    titulo = document.getElementById('futuroTitulo').value.trim();
+    nota = document.getElementById('futuroNota').value.trim();
+  }
+
+  if (!titulo || (tipo !== 'chat' && !nota && !extra && !fecha)) {
+    alert('Completa al menos los datos principales antes de guardar.');
+    return;
+  }
+
+  if (tipo === 'chat' && !nota) {
+    alert('Escribe un mensaje primero.');
+    return;
+  }
+
+  const datos = obtener(tipo);
+
+  datos.unshift({
+    titulo,
+    nota,
+    fecha,
+    extra,
+    imagen,
+    creado: new Date().toLocaleDateString('es-PE')
+  });
+
+  guardarDatos(tipo, datos);
+
+  const campos = {
+    diario:['diarioTitulo','diarioTexto'],
+    chat:['chatTexto'],
+    fechas:['fechaTitulo','fechaNota'],
+    mascotas:['mascotaNombre','mascotaTipo','mascotaFoto','mascotaNota'],
+    viajes:['viajeLugar','viajeFoto','viajeNota'],
+    musica:['musicaNombre','musicaArtista','musicaEnlace'],
+    futuro:['futuroTitulo','futuroNota']
+  };
+
+  campos[tipo].forEach(id => {
+    document.getElementById(id).value = '';
+  });
+
+  if (tipo === 'diario') document.getElementById('diarioFecha').value = '';
+  if (tipo === 'fechas') document.getElementById('fechaDia').value = '';
+  if (tipo === 'viajes') document.getElementById('viajeFecha').value = '';
+
+  mostrar(tipo);
+
+  alert('¡Guardado en este dispositivo! ♡');
+}
+
+/* MOSTRAR REGISTROS */
+function mostrar(tipo) {
+  const contenedor = document.getElementById('lista' +
+    tipo.charAt(0).toUpperCase() + tipo.slice(1));
+
+  if (!contenedor) return;
+
+  const datos = obtener(tipo);
+
+  if (!datos.length) {
+    contenedor.innerHTML = '<p class="vacio">Todavía no hay recuerdos aquí. ♡</p>';
+    return;
+  }
+
+  contenedor.innerHTML = '';
+
+  datos.forEach((d, i) => {
+    const articulo = document.createElement('article');
+    articulo.className = 'registro';
+
+    const titulo = document.createElement('h3');
+    titulo.textContent = tipo === 'chat' ? d.titulo : d.titulo;
+    articulo.appendChild(titulo);
+
+    if (d.fecha) {
+      const fecha = document.createElement('small');
+      fecha.textContent = d.fecha;
+      articulo.appendChild(fecha);
+    }
+
+    if (d.extra) {
+      const extra = document.createElement('p');
+      extra.textContent = d.extra;
+      articulo.appendChild(extra);
+    }
+
+    if (d.nota) {
+      const nota = document.createElement('p');
+      nota.textContent = d.nota;
+      articulo.appendChild(nota);
+    }
+
+    if (d.imagen && (tipo === 'mascotas' || tipo === 'viajes')) {
+      try {
+        const url = new URL(d.imagen);
+        if (url.protocol === 'https:' || url.protocol === 'http:') {
+          const img = document.createElement('img');
+          img.src = url.href;
+          img.alt = 'Fotografía de ' + d.titulo;
+          img.loading = 'lazy';
+          articulo.appendChild(img);
+        }
+      } catch(e) {}
+    }
+
+    if (tipo === 'musica' && d.nota) {
+      try {
+        const url = new URL(d.nota);
+        if (url.protocol === 'https:' || url.protocol === 'http:') {
+          const enlace = document.createElement('a');
+          enlace.href = url.href;
+          enlace.target = '_blank';
+          enlace.rel = 'noopener noreferrer';
+          enlace.textContent = 'Escuchar canción ♫';
+          articulo.appendChild(enlace);
+        }
+      } catch(e) {}
+    }
+
+    const eliminar = document.createElement('button');
+    eliminar.className = 'boton volver';
+    eliminar.textContent = 'ELIMINAR';
+    eliminar.onclick = () => {
+      if (confirm('¿Quieres eliminar este registro?')) {
+        const nuevos = obtener(tipo);
+        nuevos.splice(i, 1);
+        guardarDatos(tipo, nuevos);
+        mostrar(tipo);
+      }
+    };
+
+    articulo.appendChild(eliminar);
+    contenedor.appendChild(articulo);
+  });
+}
+
+/* CARGAR REGISTROS AL ABRIR CADA SECCIÓN */
+[
+  'diario',
+  'chat',
+  'fechas',
+  'mascotas',
+  'viajes',
+  'musica',
+  'futuro'
+].forEach(mostrar);
+
+actualizarContador();
+
 </script>
 
 </body>
