@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuestros recuerdos | Bryan & Liliana</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@300;400;500&display=swap');
+
+* { box-sizing: border-box; }
+
+:root {
+  --vino: #321b25;
+  --crema: #f5eee5;
+  --dorado: #c5a77c;
+  --texto: #49363a;
+}
+
+body {
+  margin: 0;
+  font-family: Montserrat, sans-serif;
+  background: var(--vino);
+}
+
+/* CADA PANTALLA OCUPA TODA LA VENTANA */
+.pantalla {
+  display: none;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  padding: 20px;
+  animation: aparecer .35s ease;
+}
+
+.pantalla.activa {
+  display: flex;
+}
+
+@keyframes aparecer {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+}
+
+.etiqueta {
+  color: var(--dorado);
+  font-size: 10px;
+  letter-spacing: 4px;
+}
+
+.linea {
+  width: 50px;
+  height: 1px;
+  background: var(--dorado);
+  margin: 15px auto;
+}
+
+.boton {
+  background: var(--dorado);
+  color: var(--vino);
+  border: none;
+  padding: 15px 25px;
+  font-family: inherit;
+  font-size: 10px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  border-radius: 2px;
+}
+
+.volver {
+  background: transparent;
+  border: 1px solid var(--dorado);
+  color: var(--vino);
+  margin-top: 20px;
+}
+
+/* PORTADA */
+#inicio {
+  background: var(--vino);
+  color: var(--crema);
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.foto {
+  width: min(75vw, 340px);
+  height: min(43vh, 380px);
+  padding: 5px;
+  border: 1px solid var(--dorado);
+  margin: 18px auto;
+}
+
+.foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+#inicio h1 {
+  font-size: clamp(36px, 7vw, 65px);
+  font-style: italic;
+  margin: 8px 0;
+}
+
+.nombres {
+  color: var(--dorado);
+  font-size: 12px;
+  letter-spacing: 4px;
+}
+
+.frase {
+  font-size: 11px;
+  line-height: 1.8;
+  max-width: 350px;
+  color: #dfd0c9;
+  margin: 15px 0 20px;
+}
+
+/* MENÚ */
+#menu {
+  background: var(--crema);
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.contenedor {
+  width: 100%;
+  max-width: 850px;
+}
+
+#menu h1 {
+  color: var(--vino);
+  font-size: clamp(32px, 6vw, 48px);
+  margin: 10px 0;
+}
+
+.subtitulo {
+  font-size: 11px;
+  line-height: 1.7;
+  color: var(--texto);
+  margin-bottom: 25px;
+}
+
+.opciones {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.tarjeta {
+  background: #fbf8f3;
+  border: 1px solid #e1d4c7;
+  min-height: 115px;
+  padding: 13px 5px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.tarjeta:active {
+  background: #e9ded2;
+  transform: scale(.97);
+}
+
+.simbolo {
+  color: var(--dorado);
+  font-size: 25px;
+}
+
+.tarjeta h3 {
+  font-size: 15px;
+  color: var(--vino);
+  margin: 7px 0 3px;
+}
+
+.tarjeta p {
+  font-size: 9px;
+  color: #907b78;
+  margin: 0;
+}
+
+/* PANTALLAS INDIVIDUALES */
+.seccion {
+  background: var(--crema);
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.contenido {
+  width: 100%;
+  max-width: 600px;
+}
+
+.contenido h1 {
+  color: var(--vino);
+  font-size: clamp(34px, 6vw, 48px);
+  margin: 15px 0;
+}
+
+.caja {
+  background: #fbf8f3;
+  border: 1px solid #e1d4c7;
+  padding: 25px 18px;
+  font-size: 12px;
+  line-height: 2;
+  color: var(--texto);
+  margin-top: 25px;
+}
+
+.pie {
+  position: absolute;
+  bottom: 15px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #b19a8b;
+}
+
+@media(max-width: 500px) {
+  .opciones {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 9px;
+  }
+
+  .tarjeta {
+    min-height: 105px;
+  }
+
+  .tarjeta h3 {
+    font-size: 14px;
+  }
+
+  #menu {
+    padding: 15px;
+  }
+
+  .subtitulo {
+    margin-bottom: 15px;
+  }
+}
+
+@media(max-height: 650px) {
+  .foto {
+    height: 34vh;
+  }
+
+  .tarjeta {
+    min-height: 90px;
+  }
+
+  .tarjeta h3 {
+    margin: 4px 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PANTALLA 1: PORTADA -->
+<section id="inicio" class="pantalla activa">
+
+  <span class="etiqueta">UNA HISTORIA DE DOS</span>
+
+  <div class="foto">
+    <img src="312507.jpg" alt="Bryan y Liliana">
+  </div>
+
+  <h1>Nuestros recuerdos</h1>
+
+  <div class="nombres">BRYAN & LILIANA</div>
+
+  <p class="frase">
+    Cada momento tiene una historia.
+    Esta es la nuestra y todo lo que nos queda por vivir.
+  </p>
+
+  <button class="boton" onclick="irA('menu')">
+    ENTRAR A NUESTRA HISTORIA ✧
+  </button>
+
+</section>
+
+<!-- PANTALLA 2: MENÚ -->
+<section id="menu" class="pantalla">
+
+  <div class="contenedor">
+
+    <span class="etiqueta">BRYAN & LILIANA</span>
+
+    <h1>Nuestro espacio</h1>
+
+    <p class="subtitulo">
+      Elige lo que quieres recordar.
+    </p>
+
+    <div class="opciones">
+
+      <div class="tarjeta" onclick="irA('historia')">
+        <div class="simbolo">♡</div>
+        <h3>Nuestra historia</h3>
+        <p>Cómo comenzó todo</p>
+      </div>
+
+      <div class="tarjeta" onclick="irA('recuerdos')">
+        <div class="simbolo">✧</div>
+        <h3>Recuerdos</h3>
+        <p>Nuestras fotografías</p>
+      </div>
+
+      <div class="tarjeta" onclick="irA('diario')">
+        <div class="simbolo">▤</div>
+        <h3>Nuestro diario</h3>
+        <p>Día a día</p>
+      </div>
+
+      <div class="tarjeta" onclick="irA('cartas')">
+        <div class="simbolo">✉</div>
+        <h3>Nuestras cartas</h3>
+        <p>Palabras especiales</p>
+      </div>
+
+      <div class="tarjeta" onclick="irA('musica')">
+        <div class="simbolo">♫</div>
+        <h3>Nuestra música</h3>
+        <p>Nuestras canciones</p>
+      </div>
+
+      <div class="tarjeta" onclick="irA('futuro')">
+        <div class="simbolo">∞</div>
+        <h3>Nuestro futuro</h3>
+        <p>Sueños por cumplir</p>
+      </div>
+
+    </div>
+
+    <button class="boton volver" onclick="irA('inicio')">
+      VOLVER A LA PORTADA
+    </button>
+
+  </div>
+</section>
+
+<!-- PANTALLA 3: HISTORIA -->
+<section id="historia" class="pantalla seccion">
+  <div class="contenido">
+    <span class="etiqueta">CAPÍTULO UNO</span>
+    <h1>Nuestra historia</h1>
+    <div class="linea"></div>
+    <div class="caja">
+      Dos personas, dos caminos y una historia que seguimos escribiendo.
+      Aquí guardaremos cómo comenzó todo.
+    </div>
+    <button class="boton volver" onclick="irA('menu')">VOLVER AL MENÚ</button>
+  </div>
+</section>
+
+<!-- PANTALLA 4: RECUERDOS -->
+<section id="recuerdos" class="pantalla seccion">
+  <div class="contenido">
+    <span class="etiqueta">NUESTROS MOMENTOS</span>
+    <h1>Recuerdos</h1>
+    <div class="linea"></div>
+    <div class="caja">
+      Nuestro álbum de fotografías, fechas especiales y momentos que queremos conservar.
+    </div>
+    <button class="boton volver" onclick="irA('menu')">VOLVER AL MENÚ</button>
+  </div>
+</section>
+
+<!-- PANTALLA 5: DIARIO -->
+<section id="diario" class="pantalla seccion">
+  <div class="contenido">
+    <span class="etiqueta">DÍA A DÍA</span>
+    <h1>Nuestro diario</h1>
+    <div class="linea"></div>
+    <div class="caja">
+      Un calendario para elegir un día y escribir qué hicimos, cómo nos sentimos y qué vivimos juntos.
+    </div>
+    <button class="boton volver" onclick="irA('menu')">VOLVER AL MENÚ</button>
+  </div>
+</section>
+
+<!-- PANTALLA 6: CARTAS -->
+<section id="cartas" class="pantalla seccion">
+  <div class="contenido">
+    <span class="etiqueta">PALABRAS DEL CORAZÓN</span>
+    <h1>Nuestras cartas</h1>
+    <div class="linea"></div>
+    <div class="caja">
+      Un lugar para escribirnos, sorprendernos y guardar palabras que nunca queremos olvidar.
+    </div>
+    <button class="boton volver" onclick="irA('menu')">VOLVER AL MENÚ</button>
+  </div>
+</section>
+
+<!-- PANTALLA 7: MÚSICA -->
+<section id="musica" class="pantalla seccion">
+  <div class="contenido">
+    <span class="etiqueta">NUESTRA BANDA SONORA</span>
+    <h1>Nuestra música</h1>
+    <div class="linea"></div>
+    <div class="caja">
+      Las canciones que nos recuerdan a nosotros y a nuestros momentos.
+    </div>
+    <button class="boton volver" onclick="irA('menu')">VOLVER AL MENÚ</button>
+  </div>
+</section>
+
+<!-- PANTALLA 8: FUTURO -->
+<section id="futuro" class="pantalla seccion">
+  <div class="contenido">
+    <span class="etiqueta">LO QUE ESTÁ POR VENIR</span>
+    <h1>Nuestro futuro</h1>
+    <div class="linea"></div>
+    <div class="caja">
+      Los viajes, proyectos y sueños que todavía nos esperan.
+    </div>
+    <button class="boton volver" onclick="irA('menu')">VOLVER AL MENÚ</button>
+  </div>
+</section>
+
+<script>
+function irA(id) {
+  document.querySelectorAll('.pantalla').forEach(p => {
+    p.classList.remove('activa');
+  });
+
+  document.getElementById(id).classList.add('activa');
+}
+</script>
+
+</body>
+</html>
